@@ -1,0 +1,14 @@
+{
+  "$declared": {
+    "nixpkgs": "github:nixos/nixpkgs?ref=nixos-unstable-small"
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "de52ceba598cb0d952d4f712aa23b8b0f3dff8b2",
+    "narHash": "sha256-ilgXlVujvQRMIzCNL6M54JtLjRXFuRvx4aXzuQQcv1s=",
+    "lastModified": 1797780678,
+    "public": true
+  }
+}
