@@ -24,6 +24,12 @@ in
       description = "Name of the group to use for the systemd unit";
     };
 
+    extraGroups = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Extra groups to attach to the user";
+    };
+
     settings = lib.mkOption {
       type = lib.types.attrs;
       default = {};
@@ -36,6 +42,7 @@ in
     users.users."${cfg.user}" = {
       isSystemUser = true;
       group = cfg.group;
+      extraGroups = cfg.extraGroups;
     };
 
     environment.etc."/feed-to-epub/config.toml" = {
