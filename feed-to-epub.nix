@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage {
   version = "0.7.1";
   src = lib.fileset.toSource {
     root = ./.;
-    fileset = lib.fileset.difference ./. ./result;
+    fileset = lib.fileset.gitTracked ./.;
   };
 
   nativeBuildInputs = [
