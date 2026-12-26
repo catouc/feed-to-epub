@@ -1,10 +1,16 @@
 { config, lib, pkgs, ... }:
 with lib;
-  let cfg = config.mytube;
+  let cfg = config.feed-to-epub;
 in
 {
   options.feed-to-epub = {
     enable = lib.mkEnableOption "Enable the feed to epub service";
+
+    pkg = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.callPackage ../feed-to-epub.nix { };
+      description = "Overwrite the default package";
+    };
 
     workingDir = lib.mkOption {
       type = lib.types.path;
@@ -45,7 +51,7 @@ in
     systemd.services.feed-to-epub = {
       serviceConfig = {
         Type = "simple";
-        ExecStart = "${pkgs.feed-to-epub}/bin/feed-to-epub --config /etc/feed-to-epub/config.toml";
+        ExecStart = "${cfg.pkg}/bin/feed-to-epub --config /etc/feed-to-epub/config.toml";
         User = cfg.user;
         Group = cfg.group;
         WorkingDirectory = cfg.workingDir;
