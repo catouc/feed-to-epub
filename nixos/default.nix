@@ -13,8 +13,8 @@ in
     };
 
     workingDir = lib.mkOption {
-      type = lib.types.path;
-      default = /var/feed-to-epub/db;
+      type = lib.types.str;
+      default = "/var/lib/feed-to-epub";
       description = "The directory for the DB to run";
     };
 
@@ -72,11 +72,11 @@ in
         ProtectKernelTunables = "yes";
         ProtectProc="invisible";
         ProtectSystem = "strict";
-        ReadWritePaths="${cfg.workingDir}";
         RemoveIPC="yes";
         RestrictNamespaces="yes";
         RestrictRealtime="yes";
         RestrictSUIDSGID = "yes";
+        StateDirectory="feed-to-epub";
         SystemCallErrorNumber="EPERM";
         SystemCallFilter="@system-service";
         SystemCallArchitectures="native";
